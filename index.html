@@ -37,7 +37,6 @@
             -webkit-text-size-adjust: 100%;
         }
 
-        /* Ambient Background Glows */
         body::before {
             content: '';
             position: fixed;
@@ -68,7 +67,6 @@
             padding: 20px;
         }
 
-        /* Glassmorphism Common Class */
         .glass-panel {
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
@@ -78,7 +76,6 @@
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), 0 0 15px rgba(139, 0, 0, 0.15);
         }
 
-        /* Header Styles */
         header {
             margin-top: 20px;
             margin-bottom: 30px;
@@ -201,7 +198,6 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
         }
 
-        /* Announcement Section */
         .announcement-section {
             margin-bottom: 30px;
             padding: 25px;
@@ -284,7 +280,6 @@
             display: block;
         }
 
-        /* Main Grid Layout */
         .main-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -298,7 +293,6 @@
             }
         }
 
-        /* Form Section */
         .form-section {
             padding: 35px;
         }
@@ -383,7 +377,6 @@
             min-height: 120px;
         }
 
-        /* Validation status label under phone input */
         .phone-validation-tag {
             display: inline-block;
             margin-top: 6px;
@@ -435,7 +428,6 @@
             font-weight: 600;
         }
 
-        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -473,7 +465,6 @@
             transform: none;
         }
 
-        /* Sidebar Side (Ticket Tracking & FAQ & Info) */
         .sidebar-stack {
             display: flex;
             flex-direction: column;
@@ -495,7 +486,6 @@
             gap: 10px;
         }
 
-        /* Ticket Tracker */
         .tracker-input-group {
             display: flex;
             gap: 10px;
@@ -517,7 +507,6 @@
             display: block;
         }
 
-        /* FAQ Accordion */
         .faq-item {
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding: 12px 0;
@@ -563,7 +552,6 @@
             transform: rotate(180deg);
         }
 
-        /* Contact Info & Guidelines */
         .info-list {
             list-style: none;
             display: flex;
@@ -603,7 +591,6 @@
             line-height: 1.5;
         }
 
-        /* Success / Error Modal or Alert */
         .alert-banner {
             padding: 16px;
             border-radius: 10px;
@@ -626,7 +613,6 @@
             color: #FF8A80;
         }
 
-        /* Loading Spinner */
         .spinner {
             display: inline-block;
             width: 20px;
@@ -641,7 +627,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Floating Back to Top Button */
         .back-to-top {
             position: fixed;
             bottom: 30px;
@@ -673,7 +658,6 @@
             transform: translateY(-3px);
         }
 
-        /* Footer */
         footer {
             text-align: center;
             padding: 30px;
@@ -697,7 +681,6 @@
 <body>
 
     <div class="container">
-        <!-- HEADER AND BRANDING -->
         <header class="glass-panel fade-in">
             <div class="brand-container">
                 <div class="logo-wrapper">
@@ -715,20 +698,14 @@
             </div>
         </header>
 
-        <!-- ANNOUNCEMENT BOX -->
         <section class="glass-panel announcement-section fade-in">
             <div class="announcement-header">
                 <span>📢</span> IMPORTANT ANNOUNCEMENTS
             </div>
-            <div class="announcement-list" id="announcementList">
-                <!-- Populated dynamically from JavaScript array -->
-            </div>
+            <div class="announcement-list" id="announcementList"></div>
         </section>
 
-        <!-- MAIN GRID: FORM + SIDEBAR -->
         <div class="main-grid">
-            
-            <!-- CUSTOMER CONCERN SUBMISSION FORM -->
             <main class="glass-panel form-section fade-in">
                 <h2 class="section-heading">SUBMIT YOUR CONCERN</h2>
                 <p class="section-sub">Tell us what you need help with, and our support team will review your request.</p>
@@ -778,7 +755,6 @@
                         </div>
                     </div>
 
-                    <!-- Dynamic Container for Category Specific Fields / Messages -->
                     <div id="categoryDynamicContainer" class="form-group" style="display: none;"></div>
 
                     <div class="form-group">
@@ -807,10 +783,7 @@
                 </form>
             </main>
 
-            <!-- SIDEBAR STACK -->
             <div class="sidebar-stack">
-                
-                <!-- TICKET TRACKER -->
                 <div class="glass-panel card-widget fade-in">
                     <div class="widget-title">
                         <span>🔍</span> Track Your Ticket
@@ -825,7 +798,6 @@
                     <div id="trackerResult" class="tracker-result"></div>
                 </div>
 
-                <!-- FREQUENTLY ASKED QUESTIONS -->
                 <div class="glass-panel card-widget fade-in">
                     <div class="widget-title">
                         <span>❓</span> Frequently Asked Questions
@@ -854,7 +826,6 @@
                     </div>
                 </div>
 
-                <!-- CONTACT INFORMATION -->
                 <div class="glass-panel card-widget fade-in">
                     <div class="widget-title">
                         <span>📞</span> Contact Information
@@ -866,7 +837,6 @@
                     </ul>
                 </div>
 
-                <!-- SUPPORT GUIDELINES -->
                 <div class="glass-panel card-widget fade-in">
                     <div class="widget-title">
                         <span>🛡️</span> Support Guidelines
@@ -875,24 +845,17 @@
                         <strong>Security Reminder:</strong> Please provide accurate details when submitting your concern. <strong>Never</strong> share your passwords, OTPs (One-Time Passwords), PINs, or sensitive banking credentials with anyone, including our support agents.
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- BACK TO TOP BUTTON -->
     <button type="button" id="backToTop" class="back-to-top" title="Back to top">▲</button>
 
-    <!-- FOOTER -->
     <footer>
         &copy; 2026 ZENFAST CUSTOMER SERVICE. All rights reserved.
     </footer>
 
     <script>
-        /* ==========================================
-           ANNOUNCEMENTS DATA ARRAY
-           Easily add, edit, or remove announcements here.
-           ========================================== */
         const announcementsData = [
             {
                 title: "Welcome to ZENFAST Customer Service!",
@@ -924,7 +887,6 @@
             `).join('');
         }
 
-        /* FAQ Accordion */
         document.querySelectorAll('.faq-question').forEach(question => {
             question.addEventListener('click', () => {
                 const item = question.parentElement;
@@ -934,21 +896,18 @@
             });
         });
 
-        /* Contact Number +63 Formatting & Validation */
         const contactInput = document.getElementById('contactNumber');
         const phoneValidationTag = document.getElementById('phoneValidation');
 
         function validatePhone() {
             let val = contactInput.value;
 
-            // Ensure starts with +63
             if (!val.startsWith('+63')) {
                 val = '+63 ' + val.replace(/^\+?63\s?/, '').replace(/\D/g, '');
             }
 
-            // Extract only numbers after +63
             const rawDigits = val.substring(3).replace(/\D/g, '');
-            const truncatedDigits = rawDigits.substring(0, 10); // cap at 10 digits
+            const truncatedDigits = rawDigits.substring(0, 10);
 
             contactInput.value = '+63 ' + truncatedDigits;
 
@@ -971,7 +930,6 @@
             validatePhone();
         });
 
-        /* Dynamic Category Fields (Payment Message & Voucher Username/Password Inputs) */
         const concernCategorySelect = document.getElementById('concernCategory');
         const categoryDynamicContainer = document.getElementById('categoryDynamicContainer');
 
@@ -1005,7 +963,6 @@
             }
         });
 
-        /* File Upload Preview */
         const fileInput = document.getElementById('attachment');
         const fileUploadText = document.getElementById('fileUploadText');
 
@@ -1018,9 +975,7 @@
             }
         });
 
-        /* ==========================================
-           GOOGLE APPS SCRIPT INTEGRATION
-           ========================================== */
+        // Replace with your newly deployed Google Apps Script Web App URL ending in /exec
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzv17LXNBnn-JtmwVmKsBRDQf-KutLaK86-gbABJdZxMZIMzgxzVGXgYGlo-qTQwBk_/exec";
 
         const concernForm = document.getElementById('concernForm');
@@ -1062,6 +1017,11 @@
             if (!isPhoneValid) {
                 showAlert('Please enter a valid contact number starting with +63 followed by 10 digits.', 'error');
                 contactInput.focus();
+                return;
+            }
+
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "YOUR_DEPLOYED_WEB_APP_URL_HERE") {
+                showAlert('Please set your deployed Google Apps Script Web App URL in GOOGLE_SCRIPT_URL first.', 'error');
                 return;
             }
 
@@ -1109,28 +1069,10 @@
                 fileData
             };
 
-            // MOCK RESPONSE FOR LOCAL TESTING
-            if (GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
-                setTimeout(() => {
-                    const mockTicket = "ZF-2026-" + Math.floor(100000 + Math.random() * 900000);
-                    showAlert(`✅ Concern submitted successfully!<br><strong>TICKET NUMBER: ${mockTicket}</strong><br>Please save this number for future reference.`, 'success');
-                    concernForm.reset();
-                    contactInput.value = '+63 ';
-                    validatePhone();
-                    categoryDynamicContainer.style.display = 'none';
-                    categoryDynamicContainer.innerHTML = '';
-                    fileUploadText.innerHTML = `Drag & drop files here or <span>browse device</span> (Max 5MB)`;
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalBtnText;
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }, 1200);
-                return;
-            }
-
-            // REAL SERVER SUBMISSION TO GOOGLE APPS SCRIPT
             try {
                 const response = await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
 
@@ -1171,14 +1113,13 @@
             formAlert.style.display = 'block';
         }
 
-        /* Ticket Tracking Functionality */
         const trackBtn = document.getElementById('trackBtn');
         const trackTicketInput = document.getElementById('trackTicketInput');
         const trackerResult = document.getElementById('trackerResult');
 
         trackBtn.addEventListener('click', async () => {
             const ticketNo = trackTicketInput.value.trim().toUpperCase();
-            
+
             if (!ticketNo) {
                 trackerResult.innerHTML = `<span style="color: #FF8A80;">Please enter a valid ticket number.</span>`;
                 trackerResult.classList.add('active');
@@ -1188,45 +1129,31 @@
             trackerResult.innerHTML = `<span class="spinner" style="width: 15px; height: 15px; vertical-align: middle; margin-right: 8px;"></span> Checking status...`;
             trackerResult.classList.add('active');
 
-            if (GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
-                setTimeout(() => {
-                    trackerResult.innerHTML = `
-                        <strong>Ticket:</strong> ${ticketNo}<br>
-                        <strong>Status:</strong> <span style="color: #FFB3B3; font-weight:700;">Pending Review</span><br>
-                        <strong>Date:</strong> October 22, 2026<br>
-                        <strong>Category:</strong> Technical Support
-                    `;
-                }, 800);
-                return;
-            }
-
             try {
-    const requestUrl = `${GOOGLE_SCRIPT_URL}?action=track&ticket=${encodeURIComponent(ticketNo)}`;
-    
-    const response = await fetch(requestUrl, {
-        method: 'GET',
-        redirect: 'follow'
-    });
+                const requestUrl = `${GOOGLE_SCRIPT_URL}?action=track&ticket=${encodeURIComponent(ticketNo)}`;
+                const response = await fetch(requestUrl, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
 
-    const data = await response.json();
+                const data = await response.json();
 
-    if (data.success) {
-        trackerResult.innerHTML = `
-            <strong>Ticket:</strong> ${data.ticketNumber}<br>
-            <strong>Status:</strong> <span style="color: #69F0AE; font-weight:700;">${data.status}</span><br>
-            <strong>Category:</strong> ${data.category}<br>
-            <strong>Date Submitted:</strong> ${data.date}
-        `;
-    } else {
-        trackerResult.innerHTML = `<span style="color: #FF8A80;">Ticket not found. Please check your ticket number.</span>`;
-    }
-} catch (err) {
-    console.error("Tracking Error:", err);
-    trackerResult.innerHTML = `<span style="color: #FF8A80;">Unable to connect to tracking server. Please check your Web App URL deployment settings.</span>`;
-}
+                if (data.success) {
+                    trackerResult.innerHTML = `
+                        <strong>Ticket:</strong> ${data.ticketNumber}<br>
+                        <strong>Status:</strong> <span style="color: #69F0AE; font-weight:700;">${data.status}</span><br>
+                        <strong>Category:</strong> ${data.category}<br>
+                        <strong>Date Submitted:</strong> ${data.date}
+                    `;
+                } else {
+                    trackerResult.innerHTML = `<span style="color: #FF8A80;">Ticket not found. Please check your ticket number.</span>`;
+                }
+            } catch (err) {
+                console.error("Tracking Error:", err);
+                trackerResult.innerHTML = `<span style="color: #FF8A80;">Unable to connect to tracking server. Please check your Web App URL deployment settings.</span>`;
+            }
         });
 
-        /* Back to Top */
         const backToTopBtn = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 300) backToTopBtn.classList.add('visible');
